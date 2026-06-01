@@ -1,0 +1,14 @@
+[package]
+name = "certupdater"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+ring = "0.17"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
